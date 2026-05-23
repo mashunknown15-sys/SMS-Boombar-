@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier mes Images</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f4f4f4;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 300px;
+            border: 2px dashed #ccc;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .custom-button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .custom-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mon Image</h1>
+        
+        <div class="image-preview" id="imagePreview">
+            <!-- Image par défaut -->
+            <img src="https://via.placeholder.com/400x300?text=Aucune+Image" id="displayImage" alt="Aperçu">
+        </div>
+
+        <!-- Le bouton qui déclenche l'input caché -->
+        <label for="imageInput" class="custom-button">
+            Changer l'image
+        </label>
+        <input type="file" id="imageInput" accept="image/*">
+        
+        <p style="margin-top: 15px; color: #666; font-size: 0.9em;">
+            Sélectionnez un fichier sur votre ordinateur.
+        </p>
+    </div>
+
+    <script>
+        const imageInput = document.getElementById('imageInput');
+        const displayImage = document.getElementById('displayImage');
+
+        imageInput.addEventListener('change', function() {
+            const file = this.files[0]; // Récupère le fichier sélectionné
+
+            if (file) {
+                const reader = new FileReader();
+
+                // Quand le fichier est lu, on met à jour l'attribut "src" de la balise img
+                reader.onload = function(e) {
+                    displayImage.setAttribute('src', e.target.result);
+                }
+
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+
+</body>
+</html>
